@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portofolio</title>
+<meta name="theme-color" content="#0A1F4D">
+<title>Syahrur Rida</title>
 <link rel="icon" type="image/png" href="logowebsaya.png">
 <link rel="apple-touch-icon" href="logowebsaya.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +43,7 @@ nav a.on{background:var(--papan);color:#fff}
 section{padding:56px 0}
 h2{font-size:2rem;font-weight:800;letter-spacing:-.01em;margin-bottom:24px;color:var(--papan)}
 h2 small{font:500 1rem var(--h);margin-left:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:24px}
 .card,.chips button,.bar{border:1px solid var(--tepi)}
 .card{background:var(--kaca);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 8px 30px rgba(10,31,77,.10);border-radius:18px;overflow:hidden;text-decoration:none;display:block}
 .card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--garis)}
@@ -104,7 +105,12 @@ footer{text-align:center}
 .lgc h2{color:#fff;margin:12px 0 4px;font-size:1.8rem}.lgc .meta{color:#B8C7EA;margin-bottom:22px}
 .lgc label{text-align:left}.lgc .err{color:#FFB4AB}
 .lgl{width:64px;height:64px;object-fit:contain;border-radius:16px}
-@media(max-width:720px){.cf .r2{grid-template-columns:1fr}.hero .w,.two{grid-template-columns:1fr;gap:32px}.hero .w{padding-top:48px;padding-bottom:48px}}
+@media(max-width:720px){body{font-size:16px}.w{padding:0 16px}section{padding:40px 0}h2{font-size:1.6rem;margin-bottom:18px}
+header .w{flex-direction:column;align-items:flex-start;gap:4px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:2px}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;padding:8px 12px}
+.hero .foto{order:-1;max-width:230px;margin:0 auto}.hero .w>div{text-align:center}.hero p.bio{margin-left:auto;margin-right:auto}
+.cf .r2{grid-template-columns:1fr}.bar{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.bar button,.bar a{white-space:nowrap}
+table,tbody,tr,td{display:block}tr{border-bottom:1px solid var(--garis);padding:10px 0}td{border:0;padding:2px 0}td:last-child{text-align:left!important;white-space:normal!important;padding-top:8px}.btn.s{padding:7px 14px}
+.lgc{padding:28px 22px}dialog{max-width:100vw}.hero .w,.two{grid-template-columns:1fr;gap:32px}.hero .w{padding-top:48px;padding-bottom:48px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -127,7 +133,13 @@ const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''
 const IC = {email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',wa:'<path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5z"/><path d="M9 9c0 3.5 2.5 6 6 6l1-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2z"/>',ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',gh:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',in:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>'};
 const soc = s => [[s.email && 'mailto:' + s.email,'Email','email'],[s.whatsapp && 'https://wa.me/' + String(s.whatsapp).replace(/\D/g,''),'WhatsApp','wa'],[s.instagram,'Instagram','ig'],[s.github,'GitHub','gh'],[s.linkedin,'LinkedIn','in']].filter(x => x[0]).map(x => `<a href="${esc(safe(x[0]))}" target="_blank" rel="noopener" aria-label="${x[1]}" title="${x[1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[x[2]]}</svg></a>`).join('');
 const gal = () => D.gallery.length ? `<div class="car">${D.gallery.map(g => `<figure data-src="${esc(safe(g.gambar))}">${img(g.gambar,g.judul)}<figcaption><strong>${esc(g.judul)}</strong><br><span class="meta">${esc(tgl(g.tanggal))}</span></figcaption></figure>`).join('')}</div>` : empty('Belum ada foto.');
-let D, tm;
+let D, tm, cur = '', fwd = true, clk = false;
+const sy = {};
+const restore = () => { scrollTo(0, fwd ? 0 : sy[cur] || 0); fwd = true; };
+history.scrollRestoration = 'manual';
+addEventListener('scroll', () => { sy[cur] = scrollY; }, {passive: true});
+addEventListener('click', e => { if (e.target.closest('a[href^="#/"]')) clk = true; }, true);
+addEventListener('popstate', () => { fwd = clk; clk = false; if ($('#lb').open) $('#lb').close(); });
 
 function md(src) {
   const inl = s => s.replace(/!\[([^\]]*)\]\((https?:[^)\s]+)\)/g,'<img src="$2" alt="$1" loading="lazy">')
@@ -185,7 +197,7 @@ async function showPost(slugName) {
 async function route() {
   const [p = '', s] = location.hash.slice(2).split('/');
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') == '#/' + p));
-  scrollTo(0, 0); clearInterval(tm);
+  cur = location.hash; clearInterval(tm);
   if (!D) {
         D = API_URL ? await GET({action:'bootstrap'}).catch(() => null) : DEMO;
     $('#ld').classList.add('off');
@@ -194,10 +206,12 @@ async function route() {
     $('#foot').textContent = `© ${new Date().getFullYear()} ${D.settings.nama || ''}`;
   }
   document.title = (NAV.find(n => n[0] == p)?.[1] || 'Beranda') + ' | ' + (D.settings.nama || 'Portofolio');
-  if (p == 'blog' && s) return showPost(s);
+  if (p == 'blog' && s) { await showPost(s); return restore(); }
   A.innerHTML = (V[p] || V[''])();
-  const car = $('.car');
-  if (car && car.children.length > 1) tm = setInterval(() => { if (car.matches(':hover')) return; car.scrollLeft + car.clientWidth >= car.scrollWidth - 4 ? car.scrollTo({left: 0}) : car.scrollBy({left: car.children[0].offsetWidth + 16}); }, 4000);
+  restore();
+  const car = $('.car'); let hov = false, ht;
+  if (car) { car.onpointerenter = e => hov = e.pointerType == 'mouse'; car.onpointerleave = () => hov = false; car.onpointerdown = () => { hov = true; clearTimeout(ht); ht = setTimeout(() => hov = false, 6000); }; }
+  if (car && car.children.length > 1) tm = setInterval(() => { if (hov) return; car.scrollLeft + car.clientWidth >= car.scrollWidth - 4 ? car.scrollTo({left: 0}) : car.scrollBy({left: car.children[0].offsetWidth + 16}); }, 4000);
   if ($('#cf')) $('#cf').onsubmit = async e => {
     e.preventDefault(); const f = e.target, m = $('#cm'); m.className = ''; m.textContent = 'Mengirim…';
     const r = await POST({action:'contact', ...Object.fromEntries(new FormData(f))}).catch(() => ({error:'Gagal terhubung ke server.'}));
@@ -208,9 +222,10 @@ $('#nav').innerHTML = NAV.map(n => `<a href="#/${n[0]}">${n[1]}</a>`).join('');
 A.addEventListener('click', e => {
   const c = e.target.closest('#chips button'), f = e.target.closest('figure[data-src]');
   if (c) { document.querySelectorAll('#chips button').forEach(b => b.classList.toggle('on', b == c)); $('#pg').innerHTML = portos().filter(x => !c.dataset.k || x.kategori == c.dataset.k).map(pCard).join(''); }
-  if (f) { $('#lb img').src = f.dataset.src; $('#lb').showModal(); }
+  if (f) { $('#lb img').src = f.dataset.src; $('#lb').showModal(); history.pushState({lb: 1}, ''); }
 });
 $('#lb').onclick = () => $('#lb').close();
+$('#lb').addEventListener('close', () => { if (history.state && history.state.lb) history.back(); });
 
 /* ---------- CMS (/?page=cms) ---------- */
 const FD = {
@@ -246,8 +261,11 @@ async function cms() {
     if (!sessionStorage.tk) return;
     n.forEach((t, i) => c[t] = ls[i].rows || []); c.Profil = st.settings || {}; C = c;
   }
+  const [ht, hm] = location.hash.slice(1).split('/');
+  if (['Portofolio','Blog','Galeri','Pesan','Profil'].includes(ht)) tab = ht;
+  if (hm != 'ubah' || !edit) { edit = null; if (hm == 'ubah') history.replaceState(null, '', '#' + tab); }
   A.innerHTML = `<div class="w"><div class="bar">${['Portofolio','Blog','Galeri','Pesan','Profil'].map(t=>`<button data-t="${t}" class="${t==tab?'on':''}">${t}</button>`).join('')}<span style="flex:1"></span><a href="./" class="meta">Lihat situs</a><button data-t="out">Keluar</button></div><div id="cb"></div></div>`;
-  A.querySelector('.bar').onclick = e => { const t = e.target.dataset.t; if (!t) return; if (t == 'out') { sessionStorage.removeItem('tk'); C = null; return cms(); } tab = t; edit = null; cms(); };
+  A.querySelector('.bar').onclick = e => { const t = e.target.dataset.t; if (!t) return; if (t == 'out') { sessionStorage.removeItem('tk'); C = null; return cms(); } location.hash = '#' + t; };
   body();
 }
 async function body() {
@@ -257,14 +275,14 @@ async function body() {
     b.innerHTML = `<form id="ef">${FD.Profil.map(f => field(f, r.settings[f[0]])).join('')}<p id="em" role="status"></p><button class="btn">Simpan profil</button></form>`;
   } else if (edit) {
     b.innerHTML = `<form id="ef"><h2>${edit.id ? 'Ubah' : 'Tambah'} ${tab}</h2>${FD[tab].map(f => field(f, edit[f[0]])).join('')}<p id="em" role="status"></p><button class="btn">Simpan</button><button type="button" class="btn o" id="bt">Batal</button></form>`;
-    $('#bt').onclick = () => { edit = null; body(); };
+    $('#bt').onclick = () => history.back();
   } else {
     R = C[tab];
     b.innerHTML = `${tab == 'Pesan' ? '' : '<button class="btn" id="add">Tambah</button>'}<table>${R.map((x, i) => `<tr><td><strong>${esc(x.judul || x.nama)}</strong><br><span class="meta">${esc(tab == 'Pesan' ? x.email + ' — ' + x.pesan : [x.status, x.kategori].filter(Boolean).join(' · '))}</span></td><td style="white-space:nowrap;text-align:right">${tab == 'Pesan' ? '' : `<button class="btn s" data-e="${i}">Ubah</button>`}<button class="btn s o" data-d="${i}">Hapus</button></td></tr>`).join('') || '<tr><td>Belum ada data.</td></tr>'}</table>`;
-    if ($('#add')) $('#add').onclick = () => { edit = tab == 'Blog' ? {status:'Draft', tanggal: new Date().toISOString().slice(0,10)} : {}; body(); };
+    if ($('#add')) $('#add').onclick = () => { edit = tab == 'Blog' ? {status:'Draft', tanggal: new Date().toISOString().slice(0,10)} : {}; location.hash = '#' + tab + '/ubah'; };
     b.onclick = async e => {
       const t = e.target;
-      if (t.dataset.e) { edit = R[t.dataset.e]; body(); }
+      if (t.dataset.e) { edit = R[t.dataset.e]; location.hash = '#' + tab + '/ubah'; }
       if (t.dataset.d && confirm('Hapus data ini?')) { await adm({action:'delete', sheet: tab, id: R[t.dataset.d].id}); C[tab] = (await adm({action:'list', sheet: tab})).rows || C[tab]; body(); }
     };
     return;
@@ -280,11 +298,11 @@ async function body() {
     let r;
     if (tab == 'Profil') r = await adm({action:'saveSettings', data: o});
     else { const row = {...edit, ...o}; if (tab == 'Blog' && !row.slug) row.slug = slug(row.judul) + '-' + Math.random().toString(36).slice(2, 5); r = await adm({action:'save', sheet: tab, row}); }
-    if (r.ok) { edit = null; if (tab == 'Profil') { C.Profil = o; $('#em').textContent = 'Tersimpan.'; } else { C[tab] = (await adm({action:'list', sheet: tab})).rows || C[tab]; body(); } } else $('#em').textContent = r.error;
+    if (r.ok) { edit = null; if (tab == 'Profil') { C.Profil = o; $('#em').textContent = 'Tersimpan.'; } else { C[tab] = (await adm({action:'list', sheet: tab})).rows || C[tab]; edit = null; history.back(); } } else $('#em').textContent = r.error;
   };
 }
 
-if (new URLSearchParams(location.search).get('page') == 'cms') cms();
+if (new URLSearchParams(location.search).get('page') == 'cms') { cms(); addEventListener('hashchange', cms); }
 else { addEventListener('hashchange', route); route(); }
 </script>
 </body>
