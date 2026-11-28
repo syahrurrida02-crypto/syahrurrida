@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0A1F4D">
-<title>Syahrur Rida</title>
+<title>Portofolio</title>
 <link rel="icon" type="image/png" href="logowebsaya.png">
 <link rel="apple-touch-icon" href="logowebsaya.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +25,7 @@ header .w{display:flex;justify-content:space-between;align-items:center;gap:12px
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{text-decoration:none;padding:6px 12px;border-radius:99px;font-weight:500;font-size:.95rem}
 nav a.on{background:var(--papan);color:#fff}
+nav a svg{display:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hero{position:relative;overflow:hidden;background:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.6px) 0 0/22px 22px,linear-gradient(135deg,#061538,#0C2766 55%,#14439E);color:var(--kapur)}
 .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
 .hero:before{width:420px;height:420px;left:-120px;top:-140px;background:rgba(80,140,255,.45)}
@@ -33,12 +34,10 @@ nav a.on{background:var(--papan);color:#fff}
 .hero h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;font-weight:800;letter-spacing:-.02em}
 .hero .tag{font:600 1.3rem var(--h);color:var(--pensil);margin-top:14px}
 .hero p.bio{margin:18px 0 26px;max-width:46ch;font-size:1.08rem}
-.foto{position:relative;width:100%;max-width:300px;aspect-ratio:1/1.8;justify-self:center;border-radius:999px;overflow:hidden;background:linear-gradient(180deg,#4DA3FF 0%,#1B52C4 45%,#0A1F4D 100%);border:1px solid rgba(255,255,255,.5);box-shadow:0 28px 70px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.55)}
+.foto{position:relative;width:100%;max-width:300px;aspect-ratio:1/1.6;justify-self:center;border-radius:999px;overflow:hidden;background:linear-gradient(180deg,#4DA3FF 0%,#1B52C4 45%,#0A1F4D 100%);border:1px solid rgba(255,255,255,.5);box-shadow:0 28px 70px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.55)}
 .foto .fbg{position:absolute;inset:-12%;background-size:cover;background-position:center;filter:blur(30px) saturate(1.5);opacity:.4}
-.foto img,.foto .ph{position:absolute;z-index:1;left:0;bottom:0;display:block;width:100%;height:76%;object-fit:cover;object-position:center top}
+.foto img,.foto .ph{position:absolute;z-index:1;left:0;bottom:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 .ph{display:grid;place-items:center;font:800 6rem var(--h);color:var(--pensil)}
-.fcap{position:absolute;z-index:2;top:0;left:0;right:0;padding:32px 22px 0;text-align:center;color:#fff}
-.fcap strong{display:block;font:700 1.3rem/1.2 var(--h)}.fcap span{display:block;margin-top:6px;font-size:.92rem;line-height:1.3;opacity:.92}
 .btn{display:inline-block;padding:10px 18px;border-radius:99px;background:var(--pensil);color:#0A1F4D;font-weight:700;text-decoration:none;border:2px solid var(--pensil);cursor:pointer;font-size:1rem;margin:0 8px 8px 0}
 .btn.o{background:rgba(255,255,255,.1);border-color:currentColor;color:inherit}
 .btn.s{padding:4px 12px;font-size:.85rem;margin:0 4px 0 0}
@@ -144,8 +143,8 @@ footer{text-align:center}
 .nv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .dots{display:flex;gap:8px}.dots i{width:8px;height:8px;border-radius:99px;background:rgba(10,31,77,.25);cursor:pointer;transition:width .3s,background .3s}.dots i.on{width:26px;background:var(--pensil)}
 @media(max-width:720px){.cv{--w:84vw}.pv3 .cap p{display:none}.pv3 .cap{padding:10px 12px}.pv3 .cap h3{font-size:1rem}body{font-size:16px}.w{padding:0 16px}section{padding:40px 0}h2{font-size:1.6rem;margin-bottom:18px}
-header .w{flex-direction:column;align-items:flex-start;gap:4px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:2px}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;padding:8px 12px}
-.hero .foto{order:-1;max-width:250px}.hero .w>div{text-align:center}.hero p.bio{margin-left:auto;margin-right:auto}
+header .w{flex-wrap:nowrap}.brand{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.05rem}nav{flex-wrap:nowrap;gap:2px}nav a{padding:9px}nav a span{display:none}nav a svg{display:block}
+.hero .foto{order:-1;max-width:230px}.hero .w>div{text-align:center}.hero p.bio{margin-left:auto;margin-right:auto}
 .cf .r2{grid-template-columns:1fr}.bar{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.bar button,.bar a{white-space:nowrap}
 table,tbody,tr,td{display:block}tr{border-bottom:1px solid var(--garis);padding:10px 0}td{border:0;padding:2px 0}td:last-child{text-align:left!important;white-space:normal!important;padding-top:8px}.btn.s{padding:7px 14px}
 .lgc{padding:28px 22px}.pf.h{grid-template-columns:1fr}.pf.h .pc:first-child{aspect-ratio:16/9}.lbv .pv{left:8px}.lbv .nx{right:8px}#lb img{max-height:62vh}.hero .w,.two{grid-template-columns:1fr;gap:32px}.hero .w{padding-top:48px;padding-bottom:48px}}
@@ -165,7 +164,7 @@ const $ = s => document.querySelector(s), A = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe = u => /^(https?:|mailto:)/i.test(u) ? u : '#';
 const tgl = d => d ? new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}) : '';
-const GET = q => fetch(API_URL + '?' + new URLSearchParams(q)).then(r => r.json());
+const GET = q => fetch(API_URL + '?' + new URLSearchParams({...q, _: Date.now()}), {cache: 'no-store'}).then(r => r.json());
 const POST = b => fetch(API_URL, {method:'POST', body: JSON.stringify(b)}).then(r => r.json());
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const IC = {email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',wa:'<path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5z"/><path d="M9 9c0 3.5 2.5 6 6 6l1-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2z"/>',ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',gh:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',fb:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',yt:'<path d="M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',tt:'<path d="M15 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M15 3a5 5 0 0 0 5 5"/>',tg:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',x:'<path d="M4 4l11.7 16H20L8.3 4z"/><path d="M4 20l6.8-6.8M13.2 10.8 20 4"/>',in:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>'};
@@ -198,7 +197,7 @@ function md(src) {
 }
 
 /* ---------- Halaman publik ---------- */
-const NAV = [['','Beranda'],['portofolio','Portofolio'],['blog','Blog'],['galeri','Galeri Kegiatan'],['kontak','Kontak']];
+const NAV = [['','Beranda','<path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>'],['portofolio','Portofolio','<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>'],['blog','Blog','<path d="M4 3h12l4 4v14H4z"/><path d="M8 12h8M8 16h5"/>'],['galeri','Galeri Kegiatan','<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>'],['kontak','Kontak','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>']];
 const img = (u, a = '') => u ? `<img src="${esc(safe(u))}" alt="${esc(a)}" loading="lazy">` : '';
 const pCard = x => { const t = x.tautan ? 'a' : 'div'; return `<${t} class="pc" ${x.tautan ? `href="${esc(safe(x.tautan))}" target="_blank" rel="noopener"` : ''}>${img(x.gambar, x.judul)}${x.kategori ? `<span class="tg">${esc(x.kategori)}</span>` : ''}<div class="cap"><h3>${esc(x.judul)}</h3><p>${esc(x.deskripsi)}</p><span class="meta">${esc(x.tahun)}</span></div></${t}>`; };
 const bCard = p => `<a class="card" href="#/blog/${esc(p.slug)}">${img(p.gambar,p.judul)}<div><span class="meta">${esc(tgl(p.tanggal))}${p.kategori?' · '+esc(p.kategori):''}</span><h3>${esc(p.judul)}</h3><p>${esc(p.ringkasan)}</p></div></a>`;
@@ -230,7 +229,7 @@ function initPfc() {
 }
 function hero() {
   const s = D.settings;
-  return `<div class="hero"><div class="w"><div><h1>${esc(s.nama)}</h1><div class="tag">${esc(s.tagline)}</div><p class="bio">${esc(s.bio)}</p><a class="btn" href="#/portofolio">Lihat portofolio</a><a class="btn o" href="#/blog">Baca blog</a></div><div class="foto"><div class="fcap"><strong>${esc(s.nama)}</strong><span>${esc(s.tagline)}</span></div>${s.foto?`<div class="fbg" style="background-image:url('${esc(safe(s.foto))}')"></div>`+img(s.foto,s.nama):`<div class="ph">${esc((s.nama||'?')[0])}</div>`}</div></div></div>`;
+  return `<div class="hero"><div class="w"><div><h1>${esc(s.nama)}</h1><div class="tag">${esc(s.tagline)}</div><p class="bio">${esc(s.bio)}</p><a class="btn" href="#/portofolio">Lihat portofolio</a><a class="btn o" href="#/blog">Baca blog</a></div><div class="foto">${s.foto?`<div class="fbg" style="background-image:url('${esc(safe(s.foto))}')"></div>`+img(s.foto,s.nama):`<div class="ph">${esc((s.nama||'?')[0])}</div>`}</div></div></div>`;
 }
 const V = {
   '': () => hero()
@@ -278,7 +277,7 @@ async function route() {
     m.className = r.ok ? 'ok' : 'err'; m.textContent = r.ok ? 'Pesan terkirim. Terima kasih.' : r.error; if (r.ok) f.reset();
   };
 }
-$('#nav').innerHTML = NAV.map(n => `<a href="#/${n[0]}">${n[1]}</a>`).join('');
+$('#nav').innerHTML = NAV.map(n => `<a href="#/${n[0]}" aria-label="${n[1]}" title="${n[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${n[2]}</svg><span>${n[1]}</span></a>`).join('');
 A.addEventListener('click', e => {
   const c = e.target.closest('#chips button'), f = e.target.closest('figure[data-i]');
   if (c) { document.querySelectorAll('#chips button').forEach(b => b.classList.toggle('on', b == c)); $('#pg').innerHTML = portos().filter(x => !c.dataset.k || x.kategori == c.dataset.k).map(pCard).join(''); }
@@ -362,7 +361,11 @@ async function body() {
   b.onchange = async e => {
     const k = e.target.dataset.up; if (!k) return; const st = e.target.nextElementSibling; st.textContent = ' Mengunggah…';
     const r = await upload(e.target.files[0]).catch(() => ({error:'Gagal memproses gambar'}));
-    if (r.ok) { b.querySelector(`[data-k="${k}"]`).value = r.url; st.textContent = ' Terunggah'; } else st.textContent = ' ' + r.error;
+    if (r.ok) {
+      b.querySelector(`[data-k="${k}"]`).value = r.url;
+      if (tab == 'Profil') { const q = await adm({action:'saveSettings', data: {[k]: r.url}}); if (q.ok) { C.Profil[k] = r.url; st.textContent = ' Terunggah dan tersimpan'; } else st.textContent = ' Terunggah, tetapi gagal menyimpan: ' + q.error; }
+      else st.textContent = ' Terunggah. Klik Simpan untuk menerapkan';
+    } else st.textContent = ' ' + r.error;
   };
   $('#ef').onsubmit = async e => {
     e.preventDefault(); const o = {}; b.querySelectorAll('[data-k]').forEach(i => o[i.dataset.k] = i.value);
