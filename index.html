@@ -33,10 +33,12 @@ nav a.on{background:var(--papan);color:#fff}
 .hero h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;font-weight:800;letter-spacing:-.02em}
 .hero .tag{font:600 1.3rem var(--h);color:var(--pensil);margin-top:14px}
 .hero p.bio{margin:18px 0 26px;max-width:46ch;font-size:1.08rem}
-.foto{position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.55)}
-.foto .fbg{position:absolute;inset:-12%;background-size:cover;background-position:center;filter:blur(28px) saturate(1.6);opacity:.8}
-.foto img,.foto .ph{position:relative;display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.foto{position:relative;width:100%;max-width:300px;aspect-ratio:1/1.8;justify-self:center;border-radius:999px;overflow:hidden;background:linear-gradient(180deg,#4DA3FF 0%,#1B52C4 45%,#0A1F4D 100%);border:1px solid rgba(255,255,255,.5);box-shadow:0 28px 70px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.55)}
+.foto .fbg{position:absolute;inset:-12%;background-size:cover;background-position:center;filter:blur(30px) saturate(1.5);opacity:.4}
+.foto img,.foto .ph{position:absolute;z-index:1;left:0;bottom:0;display:block;width:100%;height:76%;object-fit:cover;object-position:center top}
 .ph{display:grid;place-items:center;font:800 6rem var(--h);color:var(--pensil)}
+.fcap{position:absolute;z-index:2;top:0;left:0;right:0;padding:32px 22px 0;text-align:center;color:#fff}
+.fcap strong{display:block;font:700 1.3rem/1.2 var(--h)}.fcap span{display:block;margin-top:6px;font-size:.92rem;line-height:1.3;opacity:.92}
 .btn{display:inline-block;padding:10px 18px;border-radius:99px;background:var(--pensil);color:#0A1F4D;font-weight:700;text-decoration:none;border:2px solid var(--pensil);cursor:pointer;font-size:1rem;margin:0 8px 8px 0}
 .btn.o{background:rgba(255,255,255,.1);border-color:currentColor;color:inherit}
 .btn.s{padding:4px 12px;font-size:.85rem;margin:0 4px 0 0}
@@ -129,9 +131,21 @@ footer{text-align:center}
 .lgc h2{color:#fff;margin:12px 0 4px;font-size:1.8rem}.lgc .meta{color:#B8C7EA;margin-bottom:22px}
 .lgc label{text-align:left}.pw{position:relative;display:block}.pw input{padding-right:46px}.pw button{position:absolute;right:4px;top:4px;bottom:0;width:42px;display:grid;place-items:center;background:none;border:0;color:var(--kapur);cursor:pointer}.pw svg{width:20px;height:20px}.lgc .err{color:#FFB4AB}
 .lgl{width:64px;height:64px;object-fit:contain;border-radius:16px}
-@media(max-width:720px){body{font-size:16px}.w{padding:0 16px}section{padding:40px 0}h2{font-size:1.6rem;margin-bottom:18px}
+.cv{--w:min(620px,80vw);position:relative;height:calc(var(--w)*.58 + 48px);perspective:1400px;overflow:hidden;touch-action:pan-y}
+.pv3{position:absolute;top:24px;left:50%;width:var(--w);height:calc(var(--w)*.58);border-radius:22px;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#0C2766,#14439E);border:1px solid rgba(255,255,255,.35);box-shadow:0 14px 40px rgba(6,21,56,.3);color:#fff;transform:translateX(calc(-50% + var(--d)*var(--w)*.64)) rotateY(calc(var(--d)*-14deg)) scale(calc(1 - var(--a)*.16));transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s,filter .6s;will-change:transform}
+.pv3:not(.on){filter:brightness(.7) saturate(.8)}
+.pv3.on{cursor:default;border-color:var(--pensil);box-shadow:0 0 0 1px rgba(242,184,75,.55),0 28px 64px rgba(6,21,56,.45)}
+.pv3 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv3:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,21,56,.85),rgba(6,21,56,0) 60%);pointer-events:none}
+.pv3 .cap{left:12px;right:12px;bottom:12px;padding:12px 16px;border-radius:16px;background:rgba(6,21,56,.55);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.pv3 .cap h3{font-size:1.2rem}.pv3 .cap .btn{margin:0;white-space:nowrap}.pv3:not(.on) .go{display:none}
+.nv{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}
+.nv button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--kaca);border:1px solid var(--tepi);backdrop-filter:blur(12px);color:var(--papan);cursor:pointer}
+.nv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;gap:8px}.dots i{width:8px;height:8px;border-radius:99px;background:rgba(10,31,77,.25);cursor:pointer;transition:width .3s,background .3s}.dots i.on{width:26px;background:var(--pensil)}
+@media(max-width:720px){.cv{--w:84vw}.pv3 .cap p{display:none}.pv3 .cap{padding:10px 12px}.pv3 .cap h3{font-size:1rem}body{font-size:16px}.w{padding:0 16px}section{padding:40px 0}h2{font-size:1.6rem;margin-bottom:18px}
 header .w{flex-direction:column;align-items:flex-start;gap:4px}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:2px}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap;padding:8px 12px}
-.hero .foto{order:-1;max-width:230px;margin:0 auto}.hero .w>div{text-align:center}.hero p.bio{margin-left:auto;margin-right:auto}
+.hero .foto{order:-1;max-width:250px}.hero .w>div{text-align:center}.hero p.bio{margin-left:auto;margin-right:auto}
 .cf .r2{grid-template-columns:1fr}.bar{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.bar button,.bar a{white-space:nowrap}
 table,tbody,tr,td{display:block}tr{border-bottom:1px solid var(--garis);padding:10px 0}td{border:0;padding:2px 0}td:last-child{text-align:left!important;white-space:normal!important;padding-top:8px}.btn.s{padding:7px 14px}
 .lgc{padding:28px 22px}.pf.h{grid-template-columns:1fr}.pf.h .pc:first-child{aspect-ratio:16/9}.lbv .pv{left:8px}.lbv .nx{right:8px}#lb img{max-height:62vh}.hero .w,.two{grid-template-columns:1fr;gap:32px}.hero .w{padding-top:48px;padding-bottom:48px}}
@@ -157,7 +171,7 @@ const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''
 const IC = {email:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',wa:'<path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.5z"/><path d="M9 9c0 3.5 2.5 6 6 6l1-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2z"/>',ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/>',gh:'<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',fb:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',yt:'<path d="M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>',tt:'<path d="M15 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M15 3a5 5 0 0 0 5 5"/>',tg:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',x:'<path d="M4 4l11.7 16H20L8.3 4z"/><path d="M4 20l6.8-6.8M13.2 10.8 20 4"/>',in:'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>'};
 const soc = s => [[s.email && 'mailto:' + s.email,'Email','email'],[s.whatsapp && 'https://wa.me/' + String(s.whatsapp).replace(/\D/g,''),'WhatsApp','wa'],[s.instagram,'Instagram','ig'],[s.github,'GitHub','gh'],[s.linkedin,'LinkedIn','in'],[s.facebook,'Facebook','fb'],[s.youtube,'YouTube','yt'],[s.tiktok,'TikTok','tt'],[s.telegram,'Telegram','tg'],[s.twitter,'X (Twitter)','x']].filter(x => x[0]).map(x => `<a href="${esc(safe(x[0]))}" target="_blank" rel="noopener" aria-label="${x[1]}" title="${x[1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[x[2]]}</svg></a>`).join('');
 const gal = () => D.gallery.length ? `<div class="car">${D.gallery.map((g, i) => `<figure data-i="${i}">${img(g.gambar,g.judul)}<figcaption><strong>${esc(g.judul)}</strong><br><span class="meta">${esc(tgl(g.tanggal))}</span></figcaption></figure>`).join('')}</div>` : empty('Belum ada foto.');
-let D, tm, cur = '', fwd = true, clk = false;
+let D, tm, tm2, cur = '', fwd = true, clk = false;
 const sy = {};
 const restore = () => { scrollTo(0, fwd ? 0 : sy[cur] || 0); fwd = true; };
 history.scrollRestoration = 'manual';
@@ -192,13 +206,35 @@ const sec = (t, body, more) => `<section><div class="w"><h2>${t}${more?`<small><
 const empty = t => `<p class="meta">${t}</p>`;
 const portos = () => [...D.portfolio].reverse();
 
+const chev = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const pfc = () => {
+  const L = portos().slice(0, 8); if (!L.length) return empty('Belum ada proyek.');
+  return `<div class="cv" id="cv">${L.map((x, i) => `<div class="pv3" data-i="${i}">${img(x.gambar, x.judul)}${i == 0 ? '<span class="tg">Terbaru</span>' : x.kategori ? `<span class="tg">${esc(x.kategori)}</span>` : ''}<div class="cap"><div><h3>${esc(x.judul)}</h3><p>${esc(x.deskripsi)}</p><span class="meta">${esc([x.kategori, x.tahun].filter(Boolean).join(' · '))}</span></div>${x.tautan ? `<a class="btn s go" href="${esc(safe(x.tautan))}" target="_blank" rel="noopener">Lihat proyek</a>` : ''}</div></div>`).join('')}</div>${L.length > 1 ? `<div class="nv"><button data-n="-1" aria-label="Sebelumnya">${chev('m15 5-7 7 7 7')}</button><span class="dots">${L.map((_, i) => `<i data-i="${i}"></i>`).join('')}</span><button data-n="1" aria-label="Berikutnya">${chev('m9 5 7 7-7 7')}</button></div>` : ''}`;
+};
+function initPfc() {
+  const cv = $('#cv'); if (!cv) return;
+  const cs = [...cv.querySelectorAll('.pv3')], dots = [...document.querySelectorAll('.dots i')], n = cs.length;
+  let act = 0, pz = false, pt, sx = 0;
+  const place = () => { cs.forEach((c, i) => { let d = i - act; if (d > n / 2) d -= n; if (d < -n / 2) d += n; const a = Math.abs(d);
+    c.style.setProperty('--d', d); c.style.setProperty('--a', a); c.style.zIndex = 10 - a; c.style.opacity = a == 0 ? 1 : a == 1 ? .65 : 0; c.style.pointerEvents = a > 1 ? 'none' : 'auto'; c.classList.toggle('on', d == 0); });
+    dots.forEach((x, i) => x.classList.toggle('on', i == act)); };
+  const go = k => { act = (k + n) % n; place(); };
+  const hold = () => { pz = true; clearTimeout(pt); pt = setTimeout(() => pz = false, 7000); };
+  place();
+  cv.onclick = e => { const c = e.target.closest('.pv3'); if (c && !c.classList.contains('on') && !e.target.closest('a')) { go(+c.dataset.i); hold(); } };
+  cv.onpointerenter = e => pz = e.pointerType == 'mouse'; cv.onpointerleave = () => pz = false;
+  cv.onpointerdown = e => { sx = e.clientX; };
+  cv.onpointerup = e => { const d = e.clientX - sx; if (n > 1 && Math.abs(d) > 45) { go(act + (d < 0 ? 1 : -1)); hold(); } };
+  const nv = $('.nv'); if (nv) nv.onclick = e => { const b = e.target.closest('button'), i = e.target.closest('i'); if (b) go(act + +b.dataset.n); else if (i) go(+i.dataset.i); hold(); };
+  if (n > 1) tm2 = setInterval(() => { if (!pz) go(act + 1); }, 4500);
+}
 function hero() {
   const s = D.settings;
-  return `<div class="hero"><div class="w"><div><h1>${esc(s.nama)}</h1><div class="tag">${esc(s.tagline)}</div><p class="bio">${esc(s.bio)}</p><a class="btn" href="#/portofolio">Lihat portofolio</a><a class="btn o" href="#/blog">Baca blog</a></div><div class="foto">${s.foto?`<div class="fbg" style="background-image:url('${esc(safe(s.foto))}')"></div>`+img(s.foto,s.nama):`<div class="ph">${esc((s.nama||'?')[0])}</div>`}</div></div></div>`;
+  return `<div class="hero"><div class="w"><div><h1>${esc(s.nama)}</h1><div class="tag">${esc(s.tagline)}</div><p class="bio">${esc(s.bio)}</p><a class="btn" href="#/portofolio">Lihat portofolio</a><a class="btn o" href="#/blog">Baca blog</a></div><div class="foto"><div class="fcap"><strong>${esc(s.nama)}</strong><span>${esc(s.tagline)}</span></div>${s.foto?`<div class="fbg" style="background-image:url('${esc(safe(s.foto))}')"></div>`+img(s.foto,s.nama):`<div class="ph">${esc((s.nama||'?')[0])}</div>`}</div></div></div>`;
 }
 const V = {
   '': () => hero()
-    + sec('Portofolio', `<div class="pf h">${portos().slice(0,3).map(pCard).join('')||empty('Belum ada proyek.')}</div>`, 'portofolio')
+    + sec('Portofolio', pfc(), 'portofolio')
     + sec('Tulisan terbaru', `<div class="grid">${D.posts.slice(0,3).map(bCard).join('')||empty('Belum ada tulisan.')}</div>`, 'blog')
     + sec('Galeri Kegiatan', gal(), 'galeri') + V.kontak(),
   portofolio: () => {
@@ -221,7 +257,7 @@ async function showPost(slugName) {
 async function route() {
   const [p = '', s] = location.hash.slice(2).split('/');
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') == '#/' + p));
-  cur = location.hash; clearInterval(tm);
+  cur = location.hash; clearInterval(tm); clearInterval(tm2);
   if (!D) {
         D = API_URL ? await GET({action:'bootstrap'}).catch(() => null) : DEMO;
     $('#ld').classList.add('off');
@@ -232,7 +268,7 @@ async function route() {
   document.title = (NAV.find(n => n[0] == p)?.[1] || 'Beranda') + ' | ' + (D.settings.nama || 'Portofolio');
   if (p == 'blog' && s) { await showPost(s); return restore(); }
   A.innerHTML = (V[p] || V[''])();
-  restore();
+  restore(); initPfc();
   const car = $('.car'); let hov = false, ht;
   if (car) { car.onpointerenter = e => hov = e.pointerType == 'mouse'; car.onpointerleave = () => hov = false; car.onpointerdown = () => { hov = true; clearTimeout(ht); ht = setTimeout(() => hov = false, 6000); }; }
   if (car && car.children.length > 1) tm = setInterval(() => { if (hov) return; car.scrollLeft + car.clientWidth >= car.scrollWidth - 4 ? car.scrollTo({left: 0}) : car.scrollBy({left: car.children[0].offsetWidth + 16}); }, 4000);
